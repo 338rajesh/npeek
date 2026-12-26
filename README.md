@@ -2,8 +2,6 @@
   <img src="assets/banner.svg" alt="npeek — CLI inspector for NumPy .npy and .npz files" width="100%" />
 </p>
 
-# npeek
-
 Comprehensive CLI inspector and Python library for NumPy `.npy` and `.npz` files.
 
 Inspect metadata and headers (zero payload load), compression ratios, summary and detailed statistics, percentiles, per-axis breakdowns, Unicode histograms, sparklines, truecolor terminal heatmaps/RGB previews, unique value distributions, data-quality checks, conditional element lookups, CSV/TSV/JSON exports, and diffs across arrays and archives.
