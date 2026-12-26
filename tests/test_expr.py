@@ -34,8 +34,12 @@ def test_parse_slice_spec() -> None:
 
 def test_eval_where_expr_valid() -> None:
     arr = np.array([-10.0, -1.0, 0.0, 2.0, np.nan, np.inf])
-    assert np.array_equal(eval_where_expr(arr, "isnan(x) or isinf(x)"), np.array([False, False, False, False, True, True]))
-    assert np.array_equal(eval_where_expr(arr, "abs(x) > 5 and isfinite(x)"), np.array([True, False, False, False, False, False]))
+    assert np.array_equal(
+        eval_where_expr(arr, "isnan(x) or isinf(x)"), np.array([False, False, False, False, True, True])
+    )
+    assert np.array_equal(
+        eval_where_expr(arr, "abs(x) > 5 and isfinite(x)"), np.array([True, False, False, False, False, False])
+    )
     assert np.array_equal(eval_where_expr(arr, "-1 <= x <= 2"), np.array([False, True, True, True, False, False]))
     assert np.array_equal(eval_where_expr(arr, "not (x == 0)"), ~np.array([False, False, True, False, False, False]))
     assert np.array_equal(eval_where_expr(arr, "x > -pi"), np.array([False, True, True, True, False, True]))

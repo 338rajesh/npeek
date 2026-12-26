@@ -93,8 +93,10 @@ def inspect_single_array(
     explicit = has_explicit_view_flags(args)
     show_meta = args.meta or not explicit or args.verbose
     show_stats = args.stats or (not explicit)
-    show_data = args.data or args.full or (
-        not explicit and arr.size <= 120 and arr.ndim <= 2 and array_kind(arr) != "structured"
+    show_data = (
+        args.data
+        or args.full
+        or (not explicit and arr.size <= 120 and arr.ndim <= 2 and array_kind(arr) != "structured")
     )
     if (args.head is not None or args.tail is not None or args.slice is not None) and not any(
         [
@@ -522,9 +524,10 @@ def run_diff(path_a: Path, path_b: Path, args: argparse.Namespace, style: Style)
             print(render_diff_block(res, style, precision=args.precision, sci=args.sci, rtol=args.rtol, atol=args.atol))
         return {"file_a": str(path_a), "file_b": str(path_b), "diff": res}, (1 if has_diff else 0)
 
-    with (np.load(path_a, allow_pickle=args.allow_pickle) if a_npz else nullcontext(None)) as za, (
-        np.load(path_b, allow_pickle=args.allow_pickle) if b_npz else nullcontext(None)
-    ) as zb:
+    with (
+        np.load(path_a, allow_pickle=args.allow_pickle) if a_npz else nullcontext(None) as za,
+        np.load(path_b, allow_pickle=args.allow_pickle) if b_npz else nullcontext(None) as zb,
+    ):
         if a_npz and not b_npz:
             if not args.key or len(args.key) != 1:
                 raise ValueError("When diffing .npz against .npy, specify exactly one key with -k")
@@ -601,9 +604,7 @@ def run_diff(path_a: Path, path_b: Path, args: argparse.Namespace, style: Style)
             diffs[k] = res
             if not res["allclose"]:
                 has_diff = True
-            status = (
-                style.ok("OK") if res["equal"] else (style.cyan("CLOSE") if res["allclose"] else style.err("DIFF"))
-            )
+            status = style.ok("OK") if res["equal"] else (style.cyan("CLOSE") if res["allclose"] else style.err("DIFF"))
             maxd = fmt_float(res.get("max_abs_diff"), 4, args.sci) if "max_abs_diff" in res else "—"
             rmse = fmt_float(res.get("rmse"), 4, args.sci) if "rmse" in res else "—"
             summary_rows.append(
@@ -710,9 +711,7 @@ Examples:
         help="Run data quality checks (NaN/Inf, constant, dead cols, outliers, duplicates)",
     )
     g_mode.add_argument("--strict", action="store_true", help="Exit with code 2 if --check reports errors or warnings")
-    g_mode.add_argument(
-        "--axis", type=int, default=None, help="Show per-slice min/max/mean/std/zeros/nan along AXIS"
-    )
+    g_mode.add_argument("--axis", type=int, default=None, help="Show per-slice min/max/mean/std/zeros/nan along AXIS")
     g_mode.add_argument(
         "--show-all", action="store_true", help="For .npz archives, inspect every array instead of summary table"
     )
@@ -737,9 +736,7 @@ Examples:
 
     # Slicing & filtering
     g_slice = p.add_argument_group("slicing & element queries")
-    g_slice.add_argument(
-        "--slice", metavar="SPEC", help='Slice view, e.g. "0:5, :3" or "0, :, ::2" or "..., -1"'
-    )
+    g_slice.add_argument("--slice", metavar="SPEC", help='Slice view, e.g. "0:5, :3" or "0, :, ::2" or "..., -1"')
     g_slice.add_argument("--head", type=int, metavar="N", help="First N elements along axis 0")
     g_slice.add_argument("--tail", type=int, metavar="N", help="Last N elements along axis 0")
     g_slice.add_argument("--flat", action="store_true", help="Flatten array before slicing/viewing/stats")
@@ -758,14 +755,10 @@ Examples:
 
     # Comparison / diff
     g_diff = p.add_argument_group("comparison (--diff)")
-    g_diff.add_argument(
-        "--diff", metavar="FILE2", help="Compare input FILE against FILE2 (exit 1 if not allclose)"
-    )
+    g_diff.add_argument("--diff", metavar="FILE2", help="Compare input FILE against FILE2 (exit 1 if not allclose)")
     g_diff.add_argument("--rtol", type=float, default=1e-5, help="Relative tolerance for allclose (default 1e-5)")
     g_diff.add_argument("--atol", type=float, default=1e-8, help="Absolute tolerance for allclose (default 1e-8)")
-    g_diff.add_argument(
-        "--equal-nan", action="store_true", help="Treat NaNs in the same position as equal in --diff"
-    )
+    g_diff.add_argument("--equal-nan", action="store_true", help="Treat NaNs in the same position as equal in --diff")
 
     # Statistics & loading
     g_stat = p.add_argument_group("statistics & loading")

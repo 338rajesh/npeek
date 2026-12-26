@@ -318,8 +318,7 @@ def compute_unique(
             "sampled": sampled,
             "analyzed": n,
             "items": [
-                {"value": truncate_str(k, 48), "count": int(c), "pct": 100.0 * c / n}
-                for k, c in sorted_items[:top_n]
+                {"value": truncate_str(k, 48), "count": int(c), "pct": 100.0 * c / n} for k, c in sorted_items[:top_n]
             ],
         }
 
@@ -336,8 +335,7 @@ def compute_unique(
             "sampled": sampled,
             "analyzed": n,
             "items": [
-                {"value": truncate_str(k, 48), "count": int(c), "pct": 100.0 * c / n}
-                for k, c in sorted_items[:top_n]
+                {"value": truncate_str(k, 48), "count": int(c), "pct": 100.0 * c / n} for k, c in sorted_items[:top_n]
             ],
         }
 
@@ -509,7 +507,11 @@ def compute_quality_checks(
     elif kind == "string":
         empty = sum(1 for x in flat if len(x) == 0)
         if empty > 0:
-            add("info", "empty_strings", f"Contains {fmt_int(empty)} empty strings ({fmt_pct(empty, flat.size)}){sample_note}.")
+            add(
+                "info",
+                "empty_strings",
+                f"Contains {fmt_int(empty)} empty strings ({fmt_pct(empty, flat.size)}){sample_note}.",
+            )
 
     if not arr.flags.c_contiguous and not arr.flags.f_contiguous:
         add("info", "non_contiguous", "Array is non-contiguous in memory.")

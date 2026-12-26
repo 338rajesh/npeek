@@ -338,7 +338,9 @@ def render_unique_block(uniq: dict[str, Any], style: Style) -> str:
                 style.cyan(ch * blen),
             ]
         )
-    return note + "\n" + render_table(["value", "count", "pct", "dist"], rows, style, ["left", "right", "right", "left"])
+    return (
+        note + "\n" + render_table(["value", "count", "pct", "dist"], rows, style, ["left", "right", "right", "left"])
+    )
 
 
 def render_check_block(findings: list[dict[str, str]], style: Style) -> str:

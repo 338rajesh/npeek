@@ -89,9 +89,7 @@ def format_scalar(v: Any, precision: int, sci: bool) -> str:
         return str(int(v))
     if isinstance(v, (np.complexfloating, complex)):
         return (
-            f"{fmt_float(v.real, precision, sci)}"
-            f"{'+' if v.imag >= 0 else '-'}"
-            f"{fmt_float(abs(v.imag), precision, sci)}j"
+            f"{fmt_float(v.real, precision, sci)}{'+' if v.imag >= 0 else '-'}{fmt_float(abs(v.imag), precision, sci)}j"
         )
     if isinstance(v, (bytes, np.bytes_)):
         return truncate_str(v.decode("utf-8", errors="replace"), 24)
@@ -281,13 +279,17 @@ def render_heatmap(
             row_chars = []
             for x in range(w):
                 v1 = float(sub[y, x])
-                fg = (255, 0, 255) if (math.isnan(v1) or math.isinf(v1)) else _sample_cmap(
-                    0.5 if span == 0 else (v1 - vmin) / span, cmap
+                fg = (
+                    (255, 0, 255)
+                    if (math.isnan(v1) or math.isinf(v1))
+                    else _sample_cmap(0.5 if span == 0 else (v1 - vmin) / span, cmap)
                 )
                 if y + 1 < h:
                     v2 = float(sub[y + 1, x])
-                    bg = (255, 0, 255) if (math.isnan(v2) or math.isinf(v2)) else _sample_cmap(
-                        0.5 if span == 0 else (v2 - vmin) / span, cmap
+                    bg = (
+                        (255, 0, 255)
+                        if (math.isnan(v2) or math.isinf(v2))
+                        else _sample_cmap(0.5 if span == 0 else (v2 - vmin) / span, cmap)
                     )
                     row_chars.append(f"\033[38;2;{fg[0]};{fg[1]};{fg[2]};48;2;{bg[0]};{bg[1]};{bg[2]}m▀")
                 else:

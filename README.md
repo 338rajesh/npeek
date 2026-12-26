@@ -1,5 +1,12 @@
 <p align="center">
-  <img src="assets/banner.svg" alt="npeek — CLI inspector for NumPy .npy and .npz files" width="100%" />
+  <img src="https://raw.githubusercontent.com/338rajesh/npeek/main/assets/banner.svg" alt="npeek — CLI inspector for NumPy .npy and .npz files" width="100%" />
+</p>
+
+<p align="center">
+  <a href="https://github.com/338rajesh/npeek/actions/workflows/ci.yml"><img src="https://github.com/338rajesh/npeek/actions/workflows/ci.yml/badge.svg" alt="CI" /></a>
+  <a href="https://pypi.org/project/npeek/"><img src="https://img.shields.io/pypi/v/npeek.svg" alt="PyPI version" /></a>
+  <a href="https://pypi.org/project/npeek/"><img src="https://img.shields.io/pypi/pyversions/npeek.svg" alt="Python versions" /></a>
+  <a href="LICENSE"><img src="https://img.shields.io/badge/license-MIT-blue.svg" alt="MIT License" /></a>
 </p>
 
 Comprehensive CLI inspector and Python library for NumPy `.npy` and `.npz` files.
@@ -8,17 +15,19 @@ Inspect metadata and headers (zero payload load), compression ratios, summary an
 
 ## Installation
 
-With `uv`:
-
 ```bash
-uv tool install git+https://github.com/338rajesh/npeek.git
+pip install npeek
 ```
 
-Or from a local checkout:
+Or with `uv`:
 
 ```bash
-pip install .
-# Editable install with dev tools
+uv tool install npeek
+```
+
+From a local checkout:
+
+```bash
 pip install -e ".[dev]"
 ```
 
@@ -82,7 +91,20 @@ diff = compare_arrays(arr, arr + 1e-6, rtol=1e-5)
 uv sync --extra dev
 uv run pytest
 uv run ruff check src tests
+uv run ruff format --check src tests
 ```
+
+## Releasing
+
+1. Bump `__version__` in `src/npeek/__init__.py` and commit to `main`.
+2. Tag and push:
+
+```bash
+git tag v1.0.0
+git push origin v1.0.0
+```
+
+GitHub Actions verifies the tag matches `__version__`, runs lint/tests/build checks, publishes to PyPI via Trusted Publishing (OIDC), and creates a GitHub Release with attached artifacts.
 
 ## License
 
